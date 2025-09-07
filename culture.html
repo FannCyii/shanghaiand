@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>上海文化体验 - 上海魅力</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-100 font-sans">
+    <!-- 导航栏 -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-blue-600" data-translate="site_title">Shanghai Charm</a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-800 hover:text-blue-600 transition" data-translate="nav_home">首页</a>
+                    <a href="attractions.html" class="text-gray-800 hover:text-blue-600 transition" data-translate="nav_attractions">旅游景点</a>
+                    <a href="food.html" class="text-gray-800 hover:text-blue-600 transition" data-translate="nav_food">美食推荐</a>
+                    <a href="accommodation.html" class="text-gray-800 hover:text-blue-600 transition" data-translate="nav_accommodation">住宿选择</a>
+                    <a href="transportation.html" class="text-gray-800 hover:text-blue-600 transition" data-translate="nav_transportation">交通指南</a>
+                    <a href="culture.html" class="text-blue-600 font-medium" data-translate="nav_culture">文化体验</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="text-gray-600" id="current-time"></div>
+                    <div class="language-selector">
+                        <select id="language-select" class="bg-gray-100 rounded px-2 py-1">
+                            <option value="zh">中文</option>
+                            <option value="en">English</option>
+                            <option value="de">Deutsch</option>
+                            <option value="fr">Français</option>
+                            <option value="es">Español</option>
+                            <option value="ja">日本語</option>
+                            <option value="ko">한국어</option>
+                        </select>
+                    </div>
+                    <button class="md:hidden" id="mobile-menu-button">
+                        <i class="fas fa-bars text-gray-800 text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- 移动端菜单 -->
+            <div class="md:hidden hidden" id="mobile-menu">
+                <div class="flex flex-col space-y-4 mt-4 pb-4">
+                    <a href="index.html" class="text-gray-800 hover:text-blue-600 transition" data-translate="nav_home">首页</a>
+                    <a href="attractions.html" class="text-gray-800 hover:text-blue-600 transition" data-translate="nav_attractions">旅游景点</a>
+                    <a href="food.html" class="text-gray-800 hover:text-blue-600 transition" data-translate="nav_food">美食推荐</a>
+                    <a href="accommodation.html" class="text-gray-800 hover:text-blue-600 transition" data-translate="nav_accommodation">住宿选择</a>
+                    <a href="transportation.html" class="text-gray-800 hover:text-blue-600 transition" data-translate="nav_transportation">交通指南</a>
+                    <a href="culture.html" class="text-blue-600 font-medium" data-translate="nav_culture">文化体验</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 页面标题 -->
+    <div class="bg-blue-600 text-white py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl font-bold mb-4" data-translate="culture_page_title">上海文化体验</h1>
+            <p class="text-xl" data-translate="culture_page_subtitle">感受这座城市的独特魅力与文化底蕴</p>
+        </div>
+    </div>
+
+    <!-- 主要内容 -->
+    <main class="py-12">
+        <div class="container mx-auto px-4">
+            <!-- 文化分类导航 -->
+            <div class="mb-12">
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="#shows" class="bg-white hover:bg-blue-50 text-blue-600 px-6 py-3 rounded-full shadow-md transition duration-300">
+                        <i class="fas fa-theater-masks mr-2"></i> 演出表演
+                    </a>
+                    <a href="#museums" class="bg-white hover:bg-blue-50 text-blue-600 px-6 py-3 rounded-full shadow-md transition duration-300">
+                        <i class="fas fa-museum mr-2"></i> 博物馆
+                    </a>
+                    <a href="#workshops" class="bg-white hover:bg-blue-50 text-blue-600 px-6 py-3 rounded-full shadow-md transition duration-300">
+                        <i class="fas fa-hands mr-2"></i> 文化工坊
+                    </a>
+                    <a href="#festivals" class="bg-white hover:bg-blue-50 text-blue-600 px-6 py-3 rounded-full shadow-md transition duration-300">
+                        <i class="fas fa-calendar-alt mr-2"></i> 节庆活动
+                    </a>
+                </div>
+            </div>
+
+            <!-- 演出表演 -->
+            <section id="shows" class="mb-16">
+                <h2 class="text-3xl font-bold mb-8 text-center">演出表演</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- 上海杂技团 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition duration-300">
+                        <div class="img-hover-zoom h-64">
+                            <img src="https://images.unsplash.com/photo-1519834785169-98be25ec3f84?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2340&q=80" alt="上海杂技" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2">上海杂技团表演</h3>
+                            <div class="flex items-center mb-4">
+                                <div class="text-yellow-500 mr-1">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="text-gray-600 text-sm">4.5 (1,200+ 评价)</span>
+                            </div>
+                            <p class="text-gray-600 mb-4">上海杂技团以其精湛的技艺和创新的表演形式闻名于世。《时空之旅》等经典节目将传统杂技与现代艺术完美融合。</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-blue-600 font-medium">¥180起</span>
+                                <a href="#" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded transition duration-300">了解详情</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 昆曲表演 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition duration-300">
+                        <div class="img-hover-zoom h-64">
+                            <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2340&q=80" alt="昆曲表演" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2">昆曲艺术体验</h3>
+                            <div class="flex items-center mb-4">
+                                <div class="text-yellow-500 mr-1">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                                <span class="text-gray-600 text-sm">4.0 (850+ 评价)</span>
+                            </div>
+                            <p class="text-gray-600 mb-4">昆曲被誉为"百戏之祖"，已被列入人类非物质文化遗产。在上海，您可以欣赏到正宗的昆曲表演，感受这一古老艺术的魅力。</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-blue-600 font-medium">¥220起</span>
+                                <a href="#" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded transition duration-300">了解详情</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 沪剧表演 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition duration-300">
+                        <div class="img-hover-zoom h-64">
+                            <img src="https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2340&q=80" alt="沪剧表演" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2">沪剧经典演出</h3>
+                            <div class="flex items-center mb-4">
+                                <div class="text-yellow-500 mr-1">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="text-gray-600 text-sm">4.8 (950+ 评价)</span>
+                            </div>
+                            <p class="text-gray-600 mb-4">沪剧是上海地方戏曲，以其独特的唱腔和生动的表演形式深受欢迎。《雷雨》、《芦荡火种》等经典剧目让您领略上海本土文化的魅力。</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-blue-600 font-medium">¥150起</span>
+                                <a href="#" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded transition duration-300">了解详情</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 博物馆 -->
+            <section id="museums" class="mb-16">
+                <h2 class="text-3xl font-bold mb-8 text-center">博物馆</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- 上海博物馆 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition duration-300">
+                        <div class="img-hover-zoom h-64">
+                            <img src="https://images.unsplash.com/photo-1569668723493-a5f2ce751df1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2340&q=80" alt="上海博物馆" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2">上海博物馆</h3>
+                            <div class="flex items-center mb-4">
+                                <div class="text-yellow-500 mr-1">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="text-gray-600 text-sm">4.9 (3,000+ 评价)</span>
+                            </div>
+                            <p class="text-gray-600 mb-4">上海博物馆是中国首屈一指的古代艺术博物馆，收藏了大量青铜器、陶瓷、书画等珍贵文物，是了解中国艺术史的重要场所。</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-blue-600 font-medium">免费(需预约)</span>
+                                <a href="#" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded transition duration-300">了解详情</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 上海历史博物馆 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition duration-300">
+                        <div class="img-hover-zoom h-64">
+                            <img src="https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2340&q=80" alt="上海历史博物馆" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2">上海历史博物馆</h3>
+                            <div class="flex items-center mb-4">
+                                <div class="text-yellow-500 mr-1">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="text-gray-600 text-sm">4.5 (1,800+ 评价)</span>
+                            </div>
+                            <p class="text-gray-600 mb-4">位于上海人民广场的上海历史博物馆通过丰富的展品和多媒体展示，生动呈现了上海从小渔村发展为国际大都市的历程。</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-blue-600 font-medium">¥35</span>
+                                <a href="#" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded transition duration-300">了解详情</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 上海当代艺术博物馆 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition duration-300">
+                        <div class="img-hover-zoom h-64">
+                            <img src="https://images.unsplash.com/photo-1518998053901-5348d3961a04?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2340&q=80" alt="上海当代艺术博物馆" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2">上海当代艺术博物馆</h3>
+                            <div class="flex items-center mb-4">
+                                <div class="text-yellow-500 mr-1">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                                <span class="text-gray-600 text-sm">4.0 (1,500+ 评价)</span>
+                            </div>
+                            <p class="text-gray-600 mb-4">位于黄浦区的发电厂改建而成，这座博物馆展示了中国和国际当代艺术作品，定期举办前沿艺术展览，是艺术爱好者的必访之地。</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-blue-600 font-medium">¥60</span>
+                                <a href="#" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded transition duration-300">了解详情</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 文化活动日历 -->
+            <section class="mb-16">
+                <h2 class="text-3xl font-bold mb-8 text-center">文化活动日历</h2>
+                <div class="bg-white p-8 rounded-lg shadow-lg">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-xl font-bold mb-4">季节性活动</h3>
+                            <ul class="space-y-4">
+                                <li class="border-l-4 border-blue-600 pl-4 py-2">
+                                    <span class="block text-lg font-bold">上海国际电影节</span>
+                                    <span class="text-gray-600">每年6月 | 各大影院</span>
+                                    <p class="text-gray-600 mt-1">亚洲最重要的国际电影节之一，展映来自世界各地的优秀影片。</p>
+                                </li>
+                                <li class="border-l-4 border-green-600 pl-4 py-2">
+                                    <span class="block text-lg font-bold">上海国际艺术节</span>
+                                    <span class="text-gray-600">每年10-11月 | 多个场馆</span>
+                                    <p class="text-gray-600 mt-1">汇集国内外顶尖艺术表演，包括音乐、舞蹈、戏剧等多种艺术形式。</p>
+                                </li>
+                                <li class="border-l-4 border-purple-600 pl-4 py-2">
+                                    <span class="block text-lg font-bold">上海旅游节</span>
+                                    <span class="text-gray-600">每年9月 | 全市范围</span>
+                                    <p class="text-gray-600 mt-1">以丰富多彩的活动展示上海的城市魅力和文化特色。</p>
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-4">常规活动</h3>
+                            <ul class="space-y-4">
+                                <li class="border-l-4 border-yellow-600 pl-4 py-2">
+                                    <span class="block text-lg font-bold">周末艺术市集</span>
+                                    <span class="text-gray-600">每周六日 | 田子坊、M50创意园</span>
+                                    <p class="text-gray-600 mt-1">本地艺术家展示和销售原创作品，体验上海创意文化。</p>
+                                </li>
+                                <li class="border-l-4 border-red-600 pl-4 py-2">
+                                    <span class="block text-lg font-bold">传统手工艺工作坊</span>
+                                    <span class="text-gray-600">全年 | 豫园、新天地</span>
+                                    <p class="text-gray-600 mt-1">体验中国传统手工艺，如剪纸、篆刻、陶艺等。</p>
+                                </li>
+                                <li class="border-l-4 border-indigo-600 pl-4 py-2">
+                                    <span class="block text-lg font-bold">上海交响乐团演出</span>
+                                    <span class="text-gray-600">每周 | 上海交响乐团音乐厅</span>
+                                    <p class="text-gray-600 mt-1">亚洲顶尖交响乐团定期举办古典音乐会。</p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 文化体验贴士 -->
+            <section class="mb-16">
+                <h2 class="text-3xl font-bold mb-8 text-center">文化体验贴士</h2>
+                <div class="bg-white p-8 rounded-lg shadow-lg">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-xl font-bold mb-4">参观建议</h3>
+                            <ul class="space-y-2 text-gray-600">
+                                <li><i class="fas fa-ticket-alt text-blue-600 mr-2"></i> 热门演出提前1-2个月购票，博物馆可提前预约</li>
+                                <li><i class="fas fa-clock text-blue-600 mr-2"></i> 避开节假日高峰期，工作日参观人流较少</li>
+                                <li><i class="fas fa-language text-blue-600 mr-2"></i> 主要文化场所提供英文导览服务或语音导览</li>
+                                <li><i class="fas fa-camera text-blue-600 mr-2"></i> 部分展馆禁止拍照，请提前了解相关规定</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-4">文化礼仪</h3>
+                            <ul class="space-y-2 text-gray-600">
+                                <li><i class="fas fa-volume-mute text-blue-600 mr-2"></i> 在剧院、音乐厅等场所保持安静，演出中关闭手机</li>
+                                <li><i class="fas fa-user-friends text-blue-600 mr-2"></i> 参加传统文化活动时尊重当地习俗</li>
+                                <li><i class="fas fa-hands text-blue-600 mr-2"></i> 参观宗教场所着装得体，遵守相关规定</li>
+                                <li><i class="fas fa-gift text-blue-600 mr-2"></i> 购买文化纪念品时注意辨别真伪，支持正规商家</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4" data-translate="site_title">上海魅力</h3>
+                    <p class="text-gray-400" data-translate="footer_description">上海魅力是您探索上海这座国际化大都市的完美指南。</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4" data-translate="footer_contact">联系我们</h3>
+                    <p class="text-gray-400 mb-2"><i class="fas fa-envelope mr-2"></i> <span data-translate="footer_email">邮箱</span>: info@shanghaiand.com</p>
+                    <div class="flex space-x-4 mt-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-weixin text-2xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-weibo text-2xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-instagram text-2xl"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">快速链接</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition" data-translate="nav_home">首页</a></li>
+                        <li><a href="attractions.html" class="text-gray-400 hover:text-white transition" data-translate="nav_attractions">旅游景点</a></li>
+                        <li><a href="food.html" class="text-gray-400 hover:text-white transition" data-translate="nav_food">美食推荐</a></li>
+                        <li><a href="accommodation.html" class="text-gray-400 hover:text-white transition" data-translate="nav_accommodation">住宿选择</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2023 <span data-translate="site_title">上海魅力</span>. <span data-translate="footer_rights">版权所有</span>.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

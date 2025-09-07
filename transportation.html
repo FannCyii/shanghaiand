@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>上海交通指南 - 上海魅力</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-100 font-sans">
+    <!-- 导航栏 -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-blue-600" data-translate="site_title">Shanghai Charm</a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-800 hover:text-blue-600 transition" data-translate="nav_home">首页</a>
+                    <a href="attractions.html" class="text-gray-800 hover:text-blue-600 transition" data-translate="nav_attractions">旅游景点</a>
+                    <a href="food.html" class="text-gray-800 hover:text-blue-600 transition" data-translate="nav_food">美食推荐</a>
+                    <a href="accommodation.html" class="text-gray-800 hover:text-blue-600 transition" data-translate="nav_accommodation">住宿选择</a>
+                    <a href="transportation.html" class="text-blue-600 font-medium" data-translate="nav_transportation">交通指南</a>
+                    <a href="culture.html" class="text-gray-800 hover:text-blue-600 transition" data-translate="nav_culture">文化体验</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="text-gray-600" id="current-time"></div>
+                    <div class="language-selector">
+                        <select id="language-select" class="bg-gray-100 rounded px-2 py-1">
+                            <option value="zh">中文</option>
+                            <option value="en">English</option>
+                            <option value="de">Deutsch</option>
+                            <option value="fr">Français</option>
+                            <option value="es">Español</option>
+                            <option value="ja">日本語</option>
+                            <option value="ko">한국어</option>
+                        </select>
+                    </div>
+                    <button class="md:hidden" id="mobile-menu-button">
+                        <i class="fas fa-bars text-gray-800 text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- 移动端菜单 -->
+            <div class="md:hidden hidden" id="mobile-menu">
+                <div class="flex flex-col space-y-4 mt-4 pb-4">
+                    <a href="index.html" class="text-gray-800 hover:text-blue-600 transition" data-translate="nav_home">首页</a>
+                    <a href="attractions.html" class="text-gray-800 hover:text-blue-600 transition" data-translate="nav_attractions">旅游景点</a>
+                    <a href="food.html" class="text-gray-800 hover:text-blue-600 transition" data-translate="nav_food">美食推荐</a>
+                    <a href="accommodation.html" class="text-gray-800 hover:text-blue-600 transition" data-translate="nav_accommodation">住宿选择</a>
+                    <a href="transportation.html" class="text-blue-600 font-medium" data-translate="nav_transportation">交通指南</a>
+                    <a href="culture.html" class="text-gray-800 hover:text-blue-600 transition" data-translate="nav_culture">文化体验</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 页面标题 -->
+    <div class="bg-blue-600 text-white py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl font-bold mb-4" data-translate="transportation_page_title">上海交通指南</h1>
+            <p class="text-xl" data-translate="transportation_page_subtitle">轻松畅游魔都，掌握便捷出行方式</p>
+        </div>
+    </div>
+
+    <!-- 主要内容 -->
+    <main class="py-12">
+        <div class="container mx-auto px-4">
+            <!-- 交通分类导航 -->
+            <div class="mb-12">
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="#metro" class="bg-white hover:bg-blue-50 text-blue-600 px-6 py-3 rounded-full shadow-md transition duration-300">
+                        <i class="fas fa-subway mr-2"></i> 地铁
+                    </a>
+                    <a href="#bus" class="bg-white hover:bg-blue-50 text-blue-600 px-6 py-3 rounded-full shadow-md transition duration-300">
+                        <i class="fas fa-bus mr-2"></i> 公交
+                    </a>
+                    <a href="#taxi" class="bg-white hover:bg-blue-50 text-blue-600 px-6 py-3 rounded-full shadow-md transition duration-300">
+                        <i class="fas fa-taxi mr-2"></i> 出租车
+                    </a>
+                    <a href="#shared" class="bg-white hover:bg-blue-50 text-blue-600 px-6 py-3 rounded-full shadow-md transition duration-300">
+                        <i class="fas fa-bicycle mr-2"></i> 共享出行
+                    </a>
+                    <a href="#airport" class="bg-white hover:bg-blue-50 text-blue-600 px-6 py-3 rounded-full shadow-md transition duration-300">
+                        <i class="fas fa-plane mr-2"></i> 机场交通
+                    </a>
+                </div>
+            </div>
+
+            <!-- 地铁 -->
+            <section id="metro" class="mb-16">
+                <h2 class="text-3xl font-bold mb-8 text-center">上海地铁</h2>
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg p-6 mb-8">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="col-span-1 md:col-span-1">
+                            <img src="https://images.unsplash.com/photo-1575053803512-d992b5270882?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2340&q=80" alt="上海地铁" class="w-full h-auto rounded-lg">
+                        </div>
+                        <div class="col-span-1 md:col-span-2">
+                            <h3 class="text-xl font-bold mb-4">便捷的城市轨道交通</h3>
+                            <p class="text-gray-600 mb-4">上海拥有世界上最长的地铁网络之一，覆盖了城市的主要区域和景点。地铁是游览上海最便捷、经济的交通方式。</p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <h4 class="font-bold mb-2">运营时间</h4>
+                                    <p class="text-gray-600">首班车: 5:30-6:00<br>末班车: 22:30-23:00<br>(具体时间因线路而异)</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold mb-2">票价</h4>
+                                    <p class="text-gray-600">起步价: ¥3 (0-6公里)<br>最高票价: ¥15<br>可使用交通卡享受折扣</p>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <a href="#" class="text-blue-600 hover:text-blue-800 transition">查看上海地铁线路图 <i class="fas fa-arrow-right ml-1"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- 主要地铁线路 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-lg p-6">
+                        <h3 class="text-xl font-bold mb-4">主要地铁线路</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <span class="flex-shrink-0 w-8 h-8 rounded-full bg-red-600 text-white flex items-center justify-center mr-3">1</span>
+                                <div>
+                                    <p class="font-medium">1号线</p>
+                                    <p class="text-gray-600 text-sm">连接上海火车站、人民广场、徐家汇等主要商业区</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="flex-shrink-0 w-8 h-8 rounded-full bg-green-600 text-white flex items-center justify-center mr-3">2</span>
+                                <div>
+                                    <p class="font-medium">2号线</p>
+                                    <p class="text-gray-600 text-sm">连接虹桥机场、静安寺、南京东路、陆家嘴、浦东机场</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="flex-shrink-0 w-8 h-8 rounded-full bg-yellow-500 text-white flex items-center justify-center mr-3">10</span>
+                                <div>
+                                    <p class="font-medium">10号线</p>
+                                    <p class="text-gray-600 text-sm">连接新天地、豫园、南京东路等旅游热点</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- 地铁出行贴士 -->
+                    <div class="bg-white rounded-lg overflow-hidden shadow-lg p-6">
+                        <h3 class="text-xl font-bold mb-4">地铁出行贴士</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <i class="fas fa-ticket-alt text-blue-600 mt-1 mr-3"></i>
+                                <p class="text-gray-600">购买上海交通卡可享受地铁、公交联乘优惠</p>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-clock text-blue-600 mt-1 mr-3"></i>
+                                <p class="text-gray-600">避开早晚高峰时段(7:30-9:00, 17:00-19:00)</p>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-mobile-alt text-blue-600 mt-1 mr-3"></i>
+                                <p class="text-gray-600">下载"Metro大都会"APP查询实时地铁信息</p>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-language text-blue-600 mt-1 mr-3"></i>
+                                <p class="text-gray-600">地铁站内有英文标识和广播，主要站点有英语服务</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 公交 -->
+            <section id="bus" class="mb-16">
+                <h2 class="text-3xl font-bold mb-8 text-center">公交系统</h2>
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="col-span-1 md:col-span-1">
+                            <img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2340&q=80" alt="上海公交" class="w-full h-auto rounded-lg">
+                        </div>
+                        <div class="col-span-1 md:col-span-2">
+                            <h3 class="text-xl font-bold mb-4">覆盖广泛的公交网络</h3>
+                            <p class="text-gray-600 mb-4">上海拥有1000多条公交线路，覆盖了地铁无法到达的区域。公交车是了解上海市井生活的好方式，也是经济实惠的出行选择。</p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <h4 class="font-bold mb-2">运营时间</h4>
+                                    <p class="text-gray-600">普通线路: 5:00-23:00<br>夜班线路: 23:00-5:00<br>(具体时间因线路而异)</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold mb-2">票价</h4>
+                                    <p class="text-gray-600">普通线路: ¥2<br>空调线路: ¥2-¥4<br>使用交通卡享受折扣</p>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <p class="text-gray-600">推荐使用"上海公交"APP查询实时公交到站信息和线路规划。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 交通地图 -->
+            <section class="mb-16">
+                <h2 class="text-3xl font-bold mb-8 text-center">上海交通地图</h2>
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <div class="aspect-w-16 aspect-h-9">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d109552.19658822963!2d121.3797394582031!3d31.222344900000007!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x35b27040b1f53c33%3A0x295129423c364a1!2z5LiK5rW35YWJ5ZCJ5aSn5Y6F!5e0!3m2!1szh-CN!2scn!4v1623245928085!5m2!1szh-CN!2scn" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" class="rounded-lg"></iframe>
+                    </div>
+                    <div class="mt-4 text-center">
+                        <p class="text-gray-600">上海主要交通枢纽分布</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 交通贴士 -->
+            <section class="mb-16">
+                <h2 class="text-3xl font-bold mb-8 text-center">出行贴士</h2>
+                <div class="bg-white p-8 rounded-lg shadow-lg">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-xl font-bold mb-4">交通卡信息</h3>
+                            <ul class="space-y-2 text-gray-600">
+                                <li><i class="fas fa-credit-card text-blue-600 mr-2"></i> <strong>上海公共交通卡</strong>: 可用于地铁、公交、出租车、轮渡等</li>
+                                <li><i class="fas fa-store text-blue-600 mr-2"></i> <strong>购买地点</strong>: 地铁站服务中心、便利店(全家、罗森等)</li>
+                                <li><i class="fas fa-money-bill-wave text-blue-600 mr-2"></i> <strong>押金</strong>: ¥20，可退还</li>
+                                <li><i class="fas fa-sync text-blue-600 mr-2"></i> <strong>充值</strong>: 地铁站自动充值机、便利店</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold mb-4">实用出行建议</h3>
+                            <ul class="space-y-2 text-gray-600">
+                                <li><i class="fas fa-mobile-alt text-blue-600 mr-2"></i> 下载"高德地图"或"百度地图"APP进行路线规划</li>
+                                <li><i class="fas fa-clock text-blue-600 mr-2"></i> 避开早晚高峰时段出行</li>
+                                <li><i class="fas fa-umbrella text-blue-600 mr-2"></i> 雨天出行预留更多时间，考虑使用打车软件</li>
+                                <li><i class="fas fa-exclamation-triangle text-blue-600 mr-2"></i> 注意行人安全，遵守交通规则</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4" data-translate="site_title">上海魅力</h3>
+                    <p class="text-gray-400" data-translate="footer_description">上海魅力是您探索上海这座国际化大都市的完美指南。</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4" data-translate="footer_contact">联系我们</h3>
+                    <p class="text-gray-400 mb-2"><i class="fas fa-envelope mr-2"></i> <span data-translate="footer_email">邮箱</span>: info@shanghaiand.com</p>
+                    <div class="flex space-x-4 mt-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-weixin text-2xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-weibo text-2xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-instagram text-2xl"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">快速链接</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition" data-translate="nav_home">首页</a></li>
+                        <li><a href="attractions.html" class="text-gray-400 hover:text-white transition" data-translate="nav_attractions">旅游景点</a></li>
+                        <li><a href="food.html" class="text-gray-400 hover:text-white transition" data-translate="nav_food">美食推荐</a></li>
+                        <li><a href="accommodation.html" class="text-gray-400 hover:text-white transition" data-translate="nav_accommodation">住宿选择</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2023 <span data-translate="site_title">上海魅力</span>. <span data-translate="footer_rights">版权所有</span>.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

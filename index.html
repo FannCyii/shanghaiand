@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shanghai - City of Charm</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-100 font-sans">
+    <!-- 导航栏 -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-blue-600" data-translate="site_title">Shanghai Charm</a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-blue-600 font-medium" data-translate="nav_home">首页</a>
+                    <a href="attractions.html" class="text-gray-800 hover:text-blue-600 transition" data-translate="nav_attractions">旅游景点</a>
+                    <a href="food.html" class="text-gray-800 hover:text-blue-600 transition" data-translate="nav_food">美食推荐</a>
+                    <a href="accommodation.html" class="text-gray-800 hover:text-blue-600 transition" data-translate="nav_accommodation">住宿选择</a>
+                    <a href="transportation.html" class="text-gray-800 hover:text-blue-600 transition" data-translate="nav_transportation">交通指南</a>
+                    <a href="culture.html" class="text-gray-800 hover:text-blue-600 transition" data-translate="nav_culture">文化体验</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="text-gray-600" id="current-time"></div>
+                    <div class="language-selector">
+                        <select id="language-select" class="bg-gray-100 rounded px-2 py-1">
+                            <option value="en">English</option>
+                            <option value="zh">中文</option>
+                            <option value="de">Deutsch</option>
+                            <option value="fr">Français</option>
+                            <option value="es">Español</option>
+                            <option value="ja">日本語</option>
+                            <option value="ko">한국어</option>
+                        </select>
+                    </div>
+                    <button class="md:hidden" id="mobile-menu-button">
+                        <i class="fas fa-bars text-gray-800 text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- 移动端菜单 -->
+            <div class="md:hidden hidden" id="mobile-menu">
+                <div class="flex flex-col space-y-4 mt-4 pb-4">
+                    <a href="index.html" class="text-blue-600 font-medium" data-translate="nav_home">首页</a>
+                    <a href="attractions.html" class="text-gray-800 hover:text-blue-600 transition" data-translate="nav_attractions">旅游景点</a>
+                    <a href="food.html" class="text-gray-800 hover:text-blue-600 transition" data-translate="nav_food">美食推荐</a>
+                    <a href="accommodation.html" class="text-gray-800 hover:text-blue-600 transition" data-translate="nav_accommodation">住宿选择</a>
+                    <a href="transportation.html" class="text-gray-800 hover:text-blue-600 transition" data-translate="nav_transportation">交通指南</a>
+                    <a href="culture.html" class="text-gray-800 hover:text-blue-600 transition" data-translate="nav_culture">文化体验</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <header class="relative">
+        <div class="w-full h-[70vh] bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1474181487882-5abf3f0ba6c2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2340&q=80')">
+            <div class="absolute inset-0 bg-black bg-opacity-40"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+                <div class="text-center text-white px-4">
+                    <h1 class="text-4xl md:text-6xl font-bold mb-4" data-translate="hero_title">Explore Shanghai</h1>
+                    <p class="text-xl md:text-2xl mb-8" data-translate="hero_subtitle">The Pearl of the Orient, City of Charm</p>
+                    <a href="#explore" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-full transition duration-300 inline-block" data-translate="start_explore">Start Exploring</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要内容 -->
+    <main>
+        <!-- 探索上海部分 -->
+        <section id="explore" class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-12" data-translate="explore_shanghai">Explore Shanghai</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- 旅游景点卡片 -->
+                    <div class="bg-gray-50 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition duration-300">
+                        <img src="https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2340&q=80" alt="上海旅游景点" class="w-full h-60 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2" data-translate="attractions_title">Attractions</h3>
+                            <p class="text-gray-600 mb-4" data-translate="attractions_desc">Explore Shanghai's iconic landmarks, from the Bund to the Oriental Pearl Tower, from Yu Garden to Disneyland.</p>
+                            <a href="attractions.html" class="text-blue-600 hover:text-blue-800 font-medium"><span data-translate="more">Learn More</span> <i class="fas fa-arrow-right ml-1"></i></a>
+                        </div>
+                    </div>
+                    <!-- 美食推荐卡片 -->
+                    <div class="bg-gray-50 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition duration-300">
+                        <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2340&q=80" alt="上海美食" class="w-full h-60 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2" data-translate="food_title">Food</h3>
+                            <p class="text-gray-600 mb-4" data-translate="food_desc">Taste Shanghai's special cuisine, from xiaolongbao to shengjianbao, from local dishes to innovative fusion cuisine.</p>
+                            <a href="food.html" class="text-blue-600 hover:text-blue-800 font-medium"><span data-translate="more">Learn More</span> <i class="fas fa-arrow-right ml-1"></i></a>
+                        </div>
+                    </div>
+                    <!-- 文化体验卡片 -->
+                    <div class="bg-gray-50 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition duration-300">
+                        <img src="https://images.unsplash.com/photo-1598511796432-32663d0875f2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2340&q=80" alt="上海文化" class="w-full h-60 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2" data-translate="culture_title">Cultural Experience</h3>
+                            <p class="text-gray-600 mb-4" data-translate="culture_desc">Experience Shanghai's unique cultural charm, from traditional opera to modern art, from historic buildings to fashion trends.</p>
+                            <a href="culture.html" class="text-blue-600 hover:text-blue-800 font-medium"><span data-translate="more">Learn More</span> <i class="fas fa-arrow-right ml-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 上海概览 -->
+        <section class="py-16 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-1/2 mb-8 md:mb-0 md:pr-8">
+                        <h2 class="text-3xl font-bold mb-6" data-translate="overview_title">Shanghai Overview</h2>
+                        <p class="text-gray-600 mb-4" data-translate="overview_p1">上海，中国最大的城市，是一个充满活力和对比的国际大都市。这座城市融合了传统与现代、东方与西方的元素，创造出独特的城市风貌。</p>
+                        <p class="text-gray-600 mb-4" data-translate="overview_p2">从历史悠久的外滩到现代化的陆家嘴金融区，从传统的豫园到时尚的新天地，上海提供了丰富多样的体验。这里有世界一流的购物、餐饮和娱乐设施，同时也保留了丰富的历史和文化遗产。</p>
+                        <p class="text-gray-600" data-translate="overview_p3">无论您是来商务旅行、观光度假还是文化探索，上海都能满足您的需求，给您留下难忘的回忆。</p>
+                    </div>
+                    <div class="md:w-1/2">
+                        <img src="https://images.unsplash.com/photo-1536599424071-0b215a388ba7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2340&q=80" alt="上海全景" class="rounded-lg shadow-md w-full h-auto">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 最新活动 -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center mb-12" data-translate="events_title">最新活动</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- 活动1 -->
+                    <div class="bg-gray-50 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition duration-300">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2342&q=80" alt="上海国际电影节" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <div class="text-sm text-blue-600 mb-2" data-translate="event1_date">6月10日 - 6月19日</div>
+                            <h3 class="text-lg font-bold mb-2" data-translate="event1_title">上海国际电影节</h3>
+                            <p class="text-gray-600 text-sm" data-translate="event1_desc">亚洲最具影响力的国际电影节之一，展示来自世界各地的优秀电影作品。</p>
+                        </div>
+                    </div>
+                    <!-- 活动2 -->
+                    <div class="bg-gray-50 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition duration-300">
+                        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2340&q=80" alt="上海时装周" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <div class="text-sm text-blue-600 mb-2" data-translate="event2_date">10月12日 - 10月20日</div>
+                            <h3 class="text-lg font-bold mb-2" data-translate="event2_title">上海时装周</h3>
+                            <p class="text-gray-600 text-sm" data-translate="event2_desc">亚洲领先的时尚盛会，展示国内外设计师的最新作品和时尚趋势。</p>
+                        </div>
+                    </div>
+                    <!-- 活动3 -->
+                    <div class="bg-gray-50 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition duration-300">
+                        <img src="https://images.unsplash.com/photo-1560523159-4a9692d222f9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2340&q=80" alt="上海国际艺术节" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <div class="text-sm text-blue-600 mb-2" data-translate="event3_date">11月1日 - 11月30日</div>
+                            <h3 class="text-lg font-bold mb-2" data-translate="event3_title">上海国际艺术节</h3>
+                            <p class="text-gray-600 text-sm" data-translate="event3_desc">汇集国内外优秀艺术表演，包括音乐、舞蹈、戏剧等多种艺术形式。</p>
+                        </div>
+                    </div>
+                    <!-- 活动4 -->
+                    <div class="bg-gray-50 rounded-lg overflow-hidden shadow-md hover:shadow-xl transition duration-300">
+                        <img src="https://images.unsplash.com/photo-1577985051167-0d49eec21977?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2089&q=80" alt="上海马拉松" class="w-full h-48 object-cover">
+                        <div class="p-4">
+                            <div class="text-sm text-blue-600 mb-2" data-translate="event4_date">12月3日</div>
+                            <h3 class="text-lg font-bold mb-2" data-translate="event4_title">上海国际马拉松</h3>
+                            <p class="text-gray-600 text-sm" data-translate="event4_desc">国际田联金标赛事，路线途经上海多个标志性景点，吸引全球跑者参与。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- 关于我们 -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4" data-translate="about_us">关于我们</h3>
+                    <p class="text-gray-300" data-translate="about_desc">上海魅力网站致力于为游客和居民提供全面的上海城市信息，帮助您更好地探索和体验这座魅力之都。</p>
+                </div>
+                <!-- 快速链接 -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4" data-translate="quick_links">快速链接</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-300 hover:text-white transition" data-translate="nav_home">首页</a></li>
+                        <li><a href="attractions.html" class="text-gray-300 hover:text-white transition" data-translate="nav_attractions">旅游景点</a></li>
+                        <li><a href="food.html" class="text-gray-300 hover:text-white transition" data-translate="nav_food">美食推荐</a></li>
+                        <li><a href="accommodation.html" class="text-gray-300 hover:text-white transition" data-translate="nav_accommodation">住宿选择</a></li>
+                        <li><a href="transportation.html" class="text-gray-300 hover:text-white transition" data-translate="nav_transportation">交通指南</a></li>
+                        <li><a href="culture.html" class="text-gray-300 hover:text-white transition" data-translate="nav_culture">文化体验</a></li>
+                    </ul>
+                </div>
+                <!-- 联系我们 -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4" data-translate="contact_us">联系我们</h3>
+                    <p class="text-gray-300 mb-2"><i class="fas fa-envelope mr-2"></i> info@shanghaimagic.com</p>
+                    <p class="text-gray-300 mb-2"><i class="fas fa-phone mr-2"></i> +86 21 1234 5678</p>
+                    <p class="text-gray-300" data-translate="footer_address"><i class="fas fa-map-marker-alt mr-2"></i> 上海市黄浦区人民大道100号</p>
+                </div>
+                <!-- 关注我们 -->
+                <div>
+                    <h3 class="text-xl font-bold mb-4" data-translate="follow_us">关注我们</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-300 hover:text-white transition"><i class="fab fa-weibo text-2xl"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-white transition"><i class="fab fa-weixin text-2xl"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-white transition"><i class="fab fa-instagram text-2xl"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-white transition"><i class="fab fa-twitter text-2xl"></i></a>
+                    </div>
+                    <div class="mt-4">
+                        <p class="text-gray-300" data-translate="subscribe">订阅我们的新闻邮件</p>
+                        <div class="flex mt-2">
+                            <input type="email" placeholder="您的邮箱地址" data-translate="email_placeholder" class="px-4 py-2 w-full rounded-l text-gray-800">
+                            <button class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-r transition" data-translate="subscribe_button">订阅</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-300" data-translate="copyright">&copy; 2023 上海魅力. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
